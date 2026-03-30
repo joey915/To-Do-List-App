@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  color:black;
+
+}
+
+/* Background */
+body {
+  height: 100vh;
+    background-image: url('todoimages/todo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+/* App Container */
+.app {
+  width: 100%;
+  max-width: 400px;
+    background: transparent;
+    background-image: url('todoimages/todo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  padding: 30px 25px;
+  border-radius: 12px;
+   position: relative;
+    z-index: 1;
+    color:black;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: 600;
+}
+
+
+
+/* Ripple container */
+.ripple-bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Ripple waves */
+.ripple-bg::before,
+.ripple-bg::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple 6s infinite;
+}
+
+.ripple-bg::after {
+    animation-delay: 3s; /* second wave */
+}
+
+
+
+/* Animation */
+@keyframes ripple {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.6;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(8);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Title */
+.app h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Input Row */
+.row {
+  display: flex;
+  align-items: center;
+  background: #edeef0;
+  border-radius: 30px;
+  padding-left: 15px;
+  margin-bottom: 20px;
+}
+
+/* Input */
+input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* Add Button */
+button {
+  border: none;
+  outline: none;
+  padding: 12px 20px;
+  background: black;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
+/* Task List */
+ul li {
+  list-style: none;
+  font-size: 18px;
+  padding: 12px 8px 12px 40px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 10px;
+  color:black;
+}
+
+/* Checkbox circle */
+ul li::before {
+  content: '';
+  position: absolute;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: #ccc;
+  top: 10px;
+  left: 8px;
+}
+
+/* Checked state */
+ul li.checked {
+  text-decoration: line-through;
+  color: #555;
+}
+
+ul li.checked::before {
+  background: #ff5945;
+}
+
+/* Delete button */
+ul li span {
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+}
+
+ul li span:hover {
+  background: #edeef0;
+}
